@@ -1,0 +1,13 @@
+{
+  "unit":"ms",
+  "dwell":150,
+  "settle":{"duration":170,"delay":25,"easing":"cubic-bezier(.2,.8,.2,1)"},
+  "echo":{"duration":120,"delay":0,"easing":"ease-out"},
+  "reveal":{"duration":140,"delay":0,"easing":"ease-out"},
+  "return":{"duration":200,"delay":0,"easing":"ease-out"},
+  "sweep":{"duration":220,"delay":0,"easing":"linear"},
+  "subtle":[],
+  "balanced":["settle","reveal"],
+  "expressive":["settle","reveal","echo","return","sweep"],
+  "reduced":{"duration":0,"delay":0,"effects":[]}
+}
