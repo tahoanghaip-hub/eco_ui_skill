@@ -1,0 +1,5 @@
+# Echo UI maintenance
+
+Keep research/ui-motion-study.md unchanged. Package all runtime guidance under .agents/skills/echo-ui. Keep invocation explicit and distinguish proposed settings from observed behavior. Preserve the UI-only boundary.
+
+Open the local examples for visual review. Run python tests/check.py with Playwright, Chrome and PyYAML after changes. Inspect Vietnamese marks visually because overflow checks cannot detect misplaced accents. Keep demo assets original and offline.
