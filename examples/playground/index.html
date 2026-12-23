@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miền ánh sáng · Echo UI</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="scenery" aria-hidden="true">
+  <img id="land" src="night.webp" alt="">
+  <div id="shade"></div>
+</div>
+<div id="shell">
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 0Q21 18 40 20Q21 22 20 40Q18 22 0 20Q18 18 20 0Z"/><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/></svg>Echo UI <small>PLAYGROUND</small></div>
+    <label class="mode"><i data-icon="motion"></i><select id="level" aria-label="Cường độ chuyển động"><option>Minimal</option><option>Balanced</option><option selected>Expressive</option></select></label>
+  </header>
+  <main>
+    <section id="home">
+      <div class="eyebrow">Nhật ký hải trình</div>
+      <h1 tabindex="-1">Miền <em>ánh sáng</em></h1>
+      <nav class="menu" aria-label="Menu chính">
+        <button class="plate primary" data-go="work" data-icon="compass">Vào không gian</button>
+        <button class="plate" data-go="gallery" data-icon="gallery">Bộ sưu tập</button>
+        <button class="plate" data-open="settings" data-icon="sliders">Cài đặt</button>
+        <button class="plate" data-go="lab" data-icon="motion">Phòng tương tác</button>
+      </nav>
+    </section>
+    <section id="work" hidden>
+      <button class="back" data-go="home">Menu chính</button>
+      <article>
+        <div class="eyebrow" id="folio"></div>
+        <h1 tabindex="-1" id="sceneTitle"></h1>
+        <p id="story"></p>
+        <div class="row">
+          <button class="primary" data-scene="bars" data-icon="sun">Đổi cảnh</button>
+          <button data-go="gallery" data-icon="gallery">Bộ sưu tập</button>
+          <button data-open="settings" data-icon="sliders">Cài đặt</button>
+        </div>
+      </article>
+    </section>
+    <section id="gallery" class="surface" hidden>
+      <button class="back" data-go="home">Menu chính</button>
+      <h1 tabindex="-1">Bộ sưu tập</h1>
+      <div class="tabs" role="tablist" aria-label="Nhóm tranh">
+        <button role="tab" id="all" aria-selected="true" aria-controls="tiles">Tất cả</button>
+        <button role="tab" id="night" aria-selected="false" tabindex="-1" aria-controls="tiles">Đêm trăng</button>
+        <button role="tab" id="day" aria-selected="false" tabindex="-1" aria-controls="tiles">Bình minh</button>
+      </div>
+      <div id="tiles" role="tabpanel" aria-labelledby="all"></div>
+    </section>
+    <section id="lab" class="surface" hidden>
+      <button class="back" data-go="home">Menu chính</button>
+      <h1 tabindex="-1">Phòng tương tác</h1>
+      <div class="labGrid">
+        <div class="tools">
+          <label>Hiệu ứng<select id="effect"></select></label>
+          <div class="pair">
+            <label>Tốc độ<select id="speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></label>
+            <label>Khung thử<select id="device"><option>PC</option><option>Mobile</option></select></label>
+          </div>
+          <output id="timing" aria-live="polite"></output>
+          <button class="primary" id="replay" data-icon="play">Phát lại</button>
+          <fieldset id="groups"><legend>Nhóm hiệu ứng</legend></fieldset>
+        </div>
+        <div id="preview">
+          <div id="stage">
+            <div id="sampleArt"></div><div id="veil"></div>
+            <div id="sampleRows"><button class="plate" data-icon="compass">Hải đăng</button><b></b><b></b></div>
+            <div class="wipe"></div>
+          </div>
+          <div id="specimens">
+            <button class="primary" data-demo="Menu chính">Menu chính</button>
+            <button data-demo="Điều hướng">Điều hướng</button>
+            <button data-demo="Nút phụ">Nút phụ</button>
+            <button class="back" data-demo="Quay lại">Quay lại</button>
+            <label><input type="checkbox" role="switch">Công tắc</label>
+            <label><input type="checkbox">Hộp chọn</label>
+            <fieldset><legend>Lựa chọn</legend><label><input type="radio" name="sample" checked>A</label><label><input type="radio" name="sample">B</label></fieldset>
+            <div class="tabs" role="tablist" aria-label="Thẻ mẫu"><button role="tab" id="tab1" aria-controls="tabSample" aria-selected="true">Thẻ 1</button><button role="tab" id="tab2" aria-controls="tabSample" aria-selected="false" tabindex="-1">Thẻ 2</button></div>
+            <label>Trượt<input type="range" aria-label="Thanh trượt mẫu"><output>50%</output></label>
+            <button class="tile" data-demo="Nút ảnh"><img src="day.webp" alt="">Nút ảnh</button>
+          </div>
+          <div id="tabSample" role="tabpanel" aria-labelledby="tab1">Thẻ 1 · Đêm trăng</div>
+          <output id="log" aria-live="polite"></output>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="keys"><kbd>Tab</kbd> Di chuyển <kbd>Enter</kbd> Chọn <kbd>Esc</kbd> Quay lại</div>
+    <div class="sceneNav">
+      <button data-scene="scene" aria-label="Cảnh trước" data-icon="left"></button>
+      <div><small id="count"></small><strong id="caption" aria-live="polite"></strong></div>
+      <button data-scene="scene" aria-label="Cảnh tiếp" data-icon="right"></button>
+    </div>
+  </footer>
+</div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="sheet">
+    <div class="row"><h2 id="settingsTitle">Cài đặt</h2><button class="back" data-close>Quay lại</button></div>
+    <div class="tabs" role="tablist" aria-label="Cài đặt">
+      <button role="tab" id="displayTab" aria-selected="true" aria-controls="display">Hiển thị</button>
+      <button role="tab" id="controlTab" aria-selected="false" tabindex="-1" aria-controls="control">Điều khiển</button>
+      <button role="tab" id="lookTab" aria-selected="false" tabindex="-1" aria-controls="look">Giao diện</button>
+    </div>
+    <form id="preferences">
+      <div id="display" role="tabpanel" aria-labelledby="displayTab">
+        <fieldset><legend>Khung hình · mô phỏng</legend>
+          <label><input type="radio" name="screen" checked>Cửa sổ</label>
+          <label><input type="radio" name="screen">Toàn màn hình</label>
+        </fieldset>
+        <label>Độ sáng nền<input type="range" min="35" max="100" value="100" id="brightness"><output>100%</output></label>
+        <label><input type="checkbox" id="blur" role="switch" checked>Làm mờ hậu cảnh</label>
+      </div>
+      <div id="control" role="tabpanel" aria-labelledby="controlTab" hidden>
+        <label><input id="hints" type="checkbox" checked>Hiện gợi ý phím trên máy tính</label>
+        <label><input id="shortcuts" type="checkbox" checked>Dùng phím ← → đổi cảnh ở menu</label>
+      </div>
+      <div id="look" role="tabpanel" aria-labelledby="lookTab" hidden>
+        <fieldset><legend>Màu nhấn</legend>
+          <label><input type="radio" name="accent" value="#ffce8c" checked>Hổ phách</label>
+          <label><input type="radio" name="accent" value="#9ee6df">Lam ngọc</label>
+        </fieldset>
+        <label><input type="checkbox" role="switch" id="showTitle" checked>Hiện tên cảnh</label>
+      </div>
+    </form>
+    <button data-open="confirm" data-icon="reset">Khôi phục mặc định</button>
+  </div>
+</dialog>
+<dialog id="confirm" aria-labelledby="ask"><div class="sheet">
+  <h2 id="ask">Khôi phục cài đặt?</h2>
+  <p>Các tùy chọn trong ba thẻ sẽ trở về giá trị ban đầu.</p>
+  <div class="row"><button data-close>Hủy</button><button id="reset" class="primary">Khôi phục</button></div>
+</div></dialog>
+<dialog id="detail" aria-labelledby="artTitle"><div class="sheet">
+  <div class="row"><h2 id="artTitle"></h2><button class="back" data-close>Quay lại</button></div>
+  <div id="picture"></div>
+</div></dialog>
+<div id="curtain" class="wipe" aria-hidden="true"></div>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

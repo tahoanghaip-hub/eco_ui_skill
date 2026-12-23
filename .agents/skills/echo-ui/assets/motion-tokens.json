@@ -1,0 +1,115 @@
+{
+  "unit": "ms",
+  "status": "proposed",
+  "sweep": {
+    "duration": 340,
+    "delay": 0,
+    "easing": "linear"
+  },
+  "corner": {
+    "duration": 260,
+    "delay": 30,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "indicator": {
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "rgb": {
+    "duration": 160,
+    "delay": 0,
+    "easing": "steps(4,end)"
+  },
+  "text": {
+    "duration": 210,
+    "delay": 0,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "press": {
+    "duration": 100,
+    "delay": 0,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "stagger": {
+    "duration": 310,
+    "delay": 45,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "reveal": {
+    "duration": 270,
+    "delay": 0,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "mask": {
+    "duration": 360,
+    "delay": 0,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "dim": {
+    "duration": 220,
+    "delay": 0,
+    "easing": "ease-out"
+  },
+  "blur": {
+    "duration": 240,
+    "delay": 0,
+    "easing": "ease-out"
+  },
+  "panelIn": {
+    "duration": 330,
+    "delay": 0,
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  },
+  "panelOut": {
+    "duration": 190,
+    "delay": 0,
+    "easing": "ease-in"
+  },
+  "scene": {
+    "duration": 640,
+    "delay": 0,
+    "easing": "ease-in-out"
+  },
+  "bars": {
+    "duration": 480,
+    "delay": 0,
+    "easing": "ease-in-out"
+  },
+  "minimal": [
+    "press",
+    "dim"
+  ],
+  "balanced": [
+    "corner",
+    "indicator",
+    "press",
+    "reveal",
+    "dim",
+    "panelIn",
+    "panelOut",
+    "mask"
+  ],
+  "expressive": [
+    "sweep",
+    "corner",
+    "indicator",
+    "rgb",
+    "text",
+    "press",
+    "stagger",
+    "reveal",
+    "mask",
+    "dim",
+    "blur",
+    "panelIn",
+    "panelOut",
+    "scene",
+    "bars"
+  ],
+  "reduced": {
+    "duration": 0,
+    "delay": 0,
+    "effects": []
+  }
+}

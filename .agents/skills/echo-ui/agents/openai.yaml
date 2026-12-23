@@ -1,0 +1,6 @@
+interface:
+  display_name: "Echo UI"
+  short_description: "Adapt typography and motion to each UI surface"
+  default_prompt: "Use $echo-ui to refine this screen while preserving its behavior."
+policy:
+  allow_implicit_invocation: false
