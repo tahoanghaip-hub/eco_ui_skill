@@ -1,28 +1,26 @@
 ---
 name: echo-ui
-description: Apply expressive typography, geometric state cues and interruptible motion to original web, desktop, Android or game interfaces when explicitly asked for Echo UI.
+description: Refine the visual hierarchy, control states and motion of original web, desktop, Android, mobile and game interfaces only when the user explicitly requests Echo UI.
 metadata:
-  version: "0.1.0"
+  version: "2.0.0"
 ---
 # Echo UI
 
-## Required boundaries
+Change only presentation and interaction feedback. Preserve navigation contracts, behavior, data, APIs, backend, authentication, business logic, architecture and audio. Use original compositions and authorized assets. Never reproduce a reference game's distinctive layout, branding or characters.
 
-Change only presentation and interaction feedback. Preserve behavior, navigation contracts, data, backend, APIs, authentication, business logic, architecture and audio. Use original compositions and authorized assets. Never reproduce a reference game's distinctive layout, branding or characters.
+## Choose per surface
 
-## Choose a treatment
+Inspect the primary task, frequency, viewport, inputs, host components, graphics budget and accessibility settings. State the treatment and why. Honor a requested level within accessibility limits. Otherwise use Balanced when uncertain.
 
-Inspect the product type, primary task, repetition rate, existing components and stack, viewport, active inputs, graphics capacity and accessibility settings. State the chosen level and why. Respect an explicit choice within accessibility limits. Otherwise choose per surface:
+- **Minimal** (formerly Subtle) for editing, long reading and frequent operations. Use a strong title, static selection rule and immediate press contrast. Keep motion local.
+- **Balanced** for libraries, sites and creative tools. Settle a geometric marker and reveal previews inside fixed bounds.
+- **Expressive** for menus and discovery. Give signature actions visible spatial movement. Coordinate corner growth, a passing light band and a small label shift. Resolve departures and entrances separately. A color change alone fails. Reduce the treatment inside repeated work.
+- System **reduced motion** overrides every preset, including replay. Cancel in flight, show the intended final state immediately and keep static cues.
 
-- **Subtle** for frequent work, editing or sustained reading. Use expressive section titles, a persistent rule and immediate press contrast. Skip trails.
-- **Balanced** for general sites, libraries, AI and creative tools. Add a settling corner or preview reveal to deliberate selections.
-- **Expressive** for story discovery, art portfolios and game menus. Allow a brief departing mark after dwell and retain an illustrated anchor through scene changes. Drop to Subtle within dense or repeated tasks.
+## Apply and verify
 
-When uncertain start Balanced. Reduce secondary effects first on weak hardware. Reduced motion overrides every level with static equivalents.
-
-## Apply
-
-1. Establish a readable static state. For composition and palette read [design language](references/design-language.md), for text and localization read [typography](references/typography.md). Map [design defaults](assets/design-tokens.json) onto existing product roles as needed.
-2. Separate persistent selection from current input using [interaction patterns](references/interaction-patterns.md). For transitions consult [motion design](references/motion-design.md) and optional [timing defaults](assets/motion-tokens.json).
-3. For viewport changes use [responsive design](references/responsive-design.md). For runtime-specific choices use [platform adaptation](references/platform-adaptation.md). Keep the host framework.
-4. Verify focus, contrast, cancellation and static feedback with [accessibility checks](references/accessibility.md). Report what ran and what remains unverified. For changed motion include a compact event table with before/after state, layer/property, timing, delay, easing, interruption, reduced alternative and test. Distinguish observations from inferred intent and proposed values.
+1. Set the axis, contrast and illustration crop with [design language](references/design-language.md), [typography](references/typography.md) and [design defaults](assets/design-tokens.json). Keep the host stack and preserve product identity.
+2. Assign each control a row in [interaction patterns](references/interaction-patterns.md). Separate focus, target, press and commitment before animating.
+3. Pick the correct depth and route in [layers and scenes](references/scenes.md). Compose effects using [motion design](references/motion-design.md) and [timing defaults](assets/motion-tokens.json). All settings here are proposals. Separate observed frames, inferred intent, proposed parameters and unknowns in any reference analysis.
+4. Adapt with [responsive design](references/responsive-design.md) and [platform mappings](references/platform-adaptation.md). Check [accessibility](references/accessibility.md) and inspect real intermediate frames at 0/25/50/75/100%, including localized accents. Interrupt transitions with input, focus changes and motion preference changes.
+5. Report tests run, remaining limits and a compact event table for changed motion covering before/after, layer/property, duration, delay, easing, cancellation, static alternative and probe.

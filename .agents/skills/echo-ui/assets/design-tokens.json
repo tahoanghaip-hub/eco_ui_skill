@@ -2,6 +2,6 @@
   "colors": {"paper":"#faf7ef","ink":"#202629","accent":"#005f60","error":"#a52336"},
   "type": {"display":"Times New Roman, serif","body":"system-ui, sans-serif","proseLineHeight":1.65,"measureCh":60},
   "spacePx":[4,8,16,24,40,64],
-  "markerPx":{"start":4,"end":10,"stroke":2,"focus":3},
+  "markerPx":{"start":4,"end":14,"stroke":2,"focus":3},
   "target":{"webCssPx":44,"androidDp":48}
 }

@@ -34,7 +34,8 @@ function landscape(index) {
   <path stroke="${near}" fill="none" stroke-width="4" d="M220 162q12 0 19 9q6 -14 19 -16m-64 31q10 0 15 7q4 -9 13 -12"/></svg>`
   if (!motion.matches) {
     reveal?.cancel()
-    reveal = $('.art').animate([{opacity:.76},{opacity:1}],{duration:reader?200:140,easing:'ease-out'})
+    reveal = $('.art').animate(reader ? [{opacity:.68,transform:'translateY(12px)'},{opacity:1,transform:'none'}] :
+      [{clipPath:'inset(0 70% 0 0)'},{clipPath:'inset(0)'}],{duration:reader?200:140,easing:'ease-out'})
   }
 }
 
@@ -60,7 +61,7 @@ const buttons = titles.map((title,i) => {
   }
   let start
   button.onpointerenter = e => {
-    if (e.pointerType !== 'mouse') return
+    if (e.pointerType !== 'mouse' || !matchMedia('(any-hover:hover)').matches) return
     if (trace?.effect.target === button.firstChild) trace.cancel()
     start = performance.now()
     button.classList.add('over')
@@ -69,7 +70,7 @@ const buttons = titles.map((title,i) => {
     button.classList.remove('over')
     trace?.cancel()
     if (reader && !motion.matches && performance.now()-start >= 150) {
-      trace = button.firstChild.animate([{color:'var(--accent)'},{color:'var(--ink)'}],120)
+      trace = button.firstChild.animate([{textShadow:'2px 0 cyan,-2px 0 red'},{textShadow:'-1px 0 cyan,1px 0 red'},{textShadow:'none'}],160)
     }
     start = undefined
   }

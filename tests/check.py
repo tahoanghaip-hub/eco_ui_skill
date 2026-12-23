@@ -1,4 +1,4 @@
-"""Run with Python, PyYAML, Playwright and local Chrome."""
+"""Run with Python, PyYAML, Pillow, Playwright and local Chrome."""
 import json
 import re
 import shutil
@@ -15,13 +15,16 @@ with tempfile.TemporaryDirectory() as tmp:
         for link in re.findall(r'\]\(([^)]+)\)', file.read_text(encoding="utf8")):
             dest = (file.parent / link).resolve()
             assert dest.is_relative_to(skill) and dest.is_file()
+    info = yaml.safe_load((skill / "SKILL.md").read_text(encoding="utf8").split("---", 2)[1])
+    assert info["name"] == skill.name and info["metadata"]["version"] == "2.0.0"
+    assert all(f.suffix in {".md", ".json", ".yaml"} for f in skill.rglob("*") if f.is_file())
     config = yaml.safe_load((skill / "agents/openai.yaml").read_text())
     assert config["policy"]["allow_implicit_invocation"] is False
     for name in ("motion", "design"):
         data = json.loads((skill / f"assets/{name}-tokens.json").read_text())
         if name == "motion":
             assert data["reduced"]["duration"] == 0
-            for level in ("subtle", "balanced", "expressive"):
+            for level in ("minimal", "balanced", "expressive"):
                 assert all(data[key]["duration"] > 0 for key in data[level])
 print("Portable links, policy and tokens OK")
 
@@ -32,7 +35,7 @@ with sync_playwright() as pw:
         for width in (1366, 390, 320):
             touch = width < 800
             page = browser.new_page(viewport={"width":width,"height":850},
-                                    has_touch=touch, is_mobile=touch)
+                                    has_touch=touch, is_mobile=touch, offline=True)
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(uri)
@@ -102,4 +105,6 @@ with sync_playwright() as pw:
             assert not errors, errors
             print(app, width, "max frame gap ms", result[1])
             page.close()
+    from playground import run
+    run(browser, root)
     browser.close()

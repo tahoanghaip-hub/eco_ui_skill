@@ -1,7 +1,11 @@
 # Compose around a stable axis
 
-Start with the action users repeat. Align labels, values and hit areas to a stable edge. Spend visual tension on an oversized heading, an off-axis crop or an arc in empty space. Let a small fragment of that geometry recur at the active control. Align opposing corners to the actual label box with room for wrapping.
+Anchor title, labels and hit areas to a common edge. Spend asymmetry on an oversized heading, off-axis illustration or arc in empty space. Repeat a fragment of that geometry at the active control. Keep opposing corners clear of wrapped labels. Use [type guidance](typography.md) for different reading distances.
 
-Derive ink and paper from the host theme. Sample one accent from the illustration or brand and test it on every surface. Reserve a distinct role and written message for errors. For example, a marine archive can use indigo marks and tide lines, a writing tool can use olive rules and folio numbers.
+Start with [proposed defaults](../assets/design-tokens.json). Use 4–8 px within controls, 16–24 between related rows and 40–64 between sections. Preserve a quiet zone around the primary action. Let density increase for familiar repeated work while maintaining target size. Use whitespace and rules before adding another surface.
 
-Keep a shared background or masthead when changing depth. Dim artwork behind controls, replace it with a solid reading plane behind dense text if necessary. Prefer spacing and rules for grouping. Add cards, rounding, gradients, glass, glow or blur only when they serve a specific grouping or legibility need. Red, anime imagery and glitch are never prerequisites.
+Choose background and ink from the host theme. Derive one action accent from the illustration or brand. Reserve distinct ink and a written message for errors. Check 4.5:1 for body text and 3:1 for large text and essential indicators over the brightest crop and mid-sweep. Protect ink with a local scrim or solid plane where the image competes.
+
+Back main menu buttons with opaque or tinted plates over art. Give the primary action the strongest fill. Prefer transparent labels and directional rules on a quiet settings plane. Restore backing when a crop compromises contrast. Keep focus, selection and temporary geometry distinguishable without color.
+
+For a notebook, use a narrow olive rule at the selected entry and leave the writing column still. For fiction, align chapter markers to an illustrated horizon, then settle into a quiet measure. For a creative menu, echo a preview's shape in the selected tool and mask only the canvas on refresh.

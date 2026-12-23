@@ -1,44 +1,46 @@
-# Echo UI · v0.1.0
+# Echo UI · v2.0.0
+
+[**Mở Playground**](examples/playground/index.html) · [Skill](.agents/skills/echo-ui/SKILL.md) · [Phân tích v2](research/v2-analysis.md) · [Thay đổi](CHANGELOG.md)
+
+![Menu Miền ánh sáng](research/evidence/menu-1366.jpg)
 
 ## Tiếng Việt
 
-Echo UI là skill dành cho agent thiết kế giao diện. Chữ tiêu đề tạo cá tính, dấu hình học xác định vị trí và chuyển động ngắn giúp theo dõi thay đổi. Skill giữ nguyên chức năng, dữ liệu và âm thanh.
+Echo UI giúp agent thiết kế phân cấp chữ, dấu trạng thái và chuyển động cho web, desktop, Android, mobile và menu game. Phạm vi chỉ gồm hình ảnh và phản hồi tương tác. Giữ nguyên nghiệp vụ, dữ liệu, API và âm thanh.
 
-**Cài đặt** — Sao chép toàn bộ [.agents/skills/echo-ui](.agents/skills/echo-ui) vào cùng đường dẫn trong dự án đích. Mở phiên Codex mới tại dự án đó. Không cần sao chép nghiên cứu, demo hoặc cài thư viện để dùng skill. Gọi tường minh bằng `$echo-ui`.
+**Cài đặt** — Chép nguyên thư mục [.agents/skills/echo-ui](.agents/skills/echo-ui) vào cùng đường dẫn trong dự án đích. Mở phiên mới tại dự án đó và gọi tường minh bằng `$echo-ui`. Không cần cài thư viện, chép demo hoặc tài liệu nghiên cứu để dùng skill.
 
-> $echo-ui Thiết kế lại màn hình thư viện trên web và điện thoại. Giữ nguyên bộ lọc, hỗ trợ bàn phím và tự chọn cường độ.
+> $echo-ui Chỉnh menu thư viện cho chuột, bàn phím và cảm ứng. Dùng Expressive khi khám phá, Minimal khi đọc. Giữ nguyên bộ lọc và vị trí cuộn.
 
-Skill chọn Subtle cho thao tác lặp, Balanced cho khám phá thông thường và Expressive cho trải nghiệm kể chuyện. Có thể chỉ định mức theo từng màn hình. Chế độ giảm chuyển động luôn ưu tiên tín hiệu tĩnh.
+**Chạy demo** — Sau khi tải repository, mở trực tiếp `examples/playground/index.html` bằng Chrome. Từ PowerShell ở thư mục gốc có thể chạy `Start-Process .\examples\playground\index.html`. Mọi tài nguyên đều cục bộ. Không cần server.
 
-**Demo** — Mở trực tiếp một tệp HTML bên dưới bằng trình duyệt. Tất cả chạy ngoại tuyến. Trình tạo ảnh dùng SVG giả lập và ghi chú chỉ tồn tại đến khi rời trang.
+- Chọn **Vào không gian** rồi **Đổi cảnh** để thử dải ngang. Dùng hai nút góc dưới để xem màn che dọc.
+- Vào **Cài đặt**, đổi thẻ, thử thanh trượt rồi mở **Khôi phục mặc định**. Esc đóng từng lớp. Toàn màn hình chỉ là lựa chọn mô phỏng. Mọi thay đổi chỉ tồn tại trong lần mở trang.
+- Trong **Bộ sưu tập**, đổi thẻ bằng ← →, mở ảnh rồi quay lại. Sáu khung hình gồm hai tranh mới và bốn góc cắt từ hai tranh đó.
+- Vào **Phòng tương tác**, chọn hiệu ứng, tốc độ và khung PC/Mobile. Bộ chọn cường độ nằm ở đầu trang. Tốc độ và các nhóm hiệu ứng áp dụng cả khi trở về menu. Khung Mobile mô phỏng bề rộng mẫu. Tùy chọn giảm chuyển động của hệ thống được ưu tiên.
 
 ## English
 
-Echo UI is a presentation-only agent skill. Expressive headings, stable control geometry and interruptible motion help people follow changes without modifying product behavior, data or audio.
+Echo UI is an explicitly invoked, UI-only skill for type, geometric feedback and interruptible motion. Copy the entire [.agents/skills/echo-ui](.agents/skills/echo-ui) folder into the same relative path in your project and start a new session. All runtime references and proposed tokens travel with it.
 
-**Install** — Copy the complete [.agents/skills/echo-ui](.agents/skills/echo-ui) directory to the same relative location in the target project. Start a new Codex session there. Invoke explicitly with `$echo-ui`. Research, demos and test dependencies are optional.
+> $echo-ui Adapt my creative launcher to touch and keyboard. Use Balanced for tools, Expressive for the menu and preserve the existing navigation.
 
-> $echo-ui Restyle the Android library for touch and keyboard. Keep filters intact and choose the intensity per screen.
-
-Subtle suits frequent work, Balanced suits general discovery and Expressive suits narrative surfaces. Override the level per screen as needed. Reduced motion keeps static feedback.
-
-### Demo / Examples
-
-Open any local HTML file in a browser. All examples work offline.
+Open the local HTML files directly after cloning. The Playground starts in Expressive. Try the scene arrows, nested settings dialog, gallery tabs and the interaction lab with 15 replays, three speeds and six effect groups. System reduced motion takes precedence. Fullscreen is simulated. The two original illustrations were generated for this demo with ImageGen and stored locally as WebP. No footage, game artwork, remote fonts or network calls are required.
 
 | Demo | Level | Try |
 |---|---|---|
-| [Đọc truyện / Reader](examples/reader.html) | Expressive | Hover, reverse direction and switch chapters |
-| [Tạo ảnh / Studio](examples/studio.html) | Balanced | Choose a palette and generate a simulated SVG scene |
-| [Ghi chú / Notes](examples/notes.html) | Subtle | Edit a note and switch entries. Leaving the page discards edits |
+| [Miền ánh sáng / Playground](examples/playground/index.html) | Expressive | Hover, reverse, click mid-sweep, compare scene changes |
+| [Đọc truyện / Reader](examples/reader.html) | Expressive / Minimal | Switch chapters and watch the previous chapter number |
+| [Tạo ảnh / Studio](examples/studio.html) | Balanced | Select a palette and reveal a simulated SVG preview |
+| [Ghi chú / Notes](examples/notes.html) | Minimal | Edit a note and switch entries. Changes last until the page closes |
 
-### Kiểm thử / Tests
+## Kiểm thử / Tests
 
-Với Python và Chrome đã cài, chạy từ thư mục gốc. With Python and Chrome installed, run from the repository root.
+Run from the repository root with Python and local Google Chrome installed.
 
 ```sh
-python -m pip install playwright PyYAML
+python -m pip install playwright PyYAML Pillow
 python tests/check.py
 ```
 
-The suite checks a temporary standalone copy, then exercises desktop and emulated touch layouts in headless Chrome. Frame gaps are diagnostic samples. Inspect accents manually and verify performance on real target hardware before shipping.
+The suite checks an isolated skill copy, opens local pages offline and exercises keyboard, mouse, emulated touch, reduced motion and rapid interruption. It writes fresh screenshots to ignored `tests/artifacts/` (override with `ECHO_EVIDENCE`). Inspect [hover and exit](research/evidence/hover.png) and [five phases of each effect](research/evidence/effects.jpg). The images are sampled from paused browser animations. They do not measure input latency or device performance. Inspect Vietnamese accents visually and repeat on physical target hardware before shipping.
